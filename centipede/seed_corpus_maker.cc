@@ -13,26 +13,12 @@
 // limitations under the License.
 
 #include <cstdlib>
-#include <string>
 
 #include "absl/flags/flag.h"
 #include "./centipede/config_init.h"
+#include "./centipede/seed_corpus_maker_flags.h"
 #include "./centipede/seed_corpus_maker_lib.h"
 
-ABSL_FLAG(
-    std::string, config, "",
-    "A silifuzz.ccmp.SeedCorpusConfig proto that describes where and how to "
-    "obtain seeding corpus elements. Can be either a verbatim textproto or a "
-    "path to a textproto file.\n"
-    "`sources.dir_glob`s and `destination.dir_path` can be relative paths: if "
-    "so, they will be resolved to absolute ones using either the --config's "
-    "parent dir, if --config is a filename, or the current dir otherwise.\n"
-    "Furthermore, `destination.dir_path` can be overridden by passing a "
-    "non-empty --out_dir.");
-ABSL_FLAG(
-    std::string, out_dir, "",
-    "If non-empty, overrides the `destination.dir_path` field in the resolved "
-    "--config protobuf.");
 int main(int argc, char** argv) {
   (void)centipede::config::InitRuntime(argc, argv);
 
